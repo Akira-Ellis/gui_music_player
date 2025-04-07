@@ -1,0 +1,81 @@
+4
+Bass Amateur Shop
+Louie Zong
+media/BAS.png
+8
+Fisherman's Hymn
+sounds/01_Fisherman's_Hymn.mp3
+Catch Of The Day
+sounds/02_Catch_Of_The_Day.mp3
+By The Lake
+sounds/03_By_The_Lake.mp3
+Big Mouth Billy
+sounds/04_Big Mouth Billy.mp3
+Count Bassie
+sounds/05_Count Bassie.mp3
+Angler's Spirit
+sounds/06_Angler's Spirit.mp3
+Lunker On The Line
+sounds/07_Lunker On The Line.mp3
+Perpetuum Mobile
+sounds/08_Perpetuum Mobile.mp3
+Aquarium City
+Louie Zong
+media/AC.png
+8
+Aquarium City
+sounds/Louie Zong - AQUARIUM CITY - 01 AQUARIUM CITY.mp3
+Dolphin Destiny
+sounds/Louie Zong - AQUARIUM CITY - 02 DOLPHIN DESTINY.mp3
+Tuna Turnpike
+sounds/Louie Zong - AQUARIUM CITY/Louie Zong - AQUARIUM CITY - 03 TUNA TURNPIKE.mp3
+Flying Fish Funk
+sounds/Louie Zong - AQUARIUM CITY/Louie Zong - AQUARIUM CITY - 04 FLYING FISH FUNK.mp3
+Eel Express
+sounds/Louie Zong - AQUARIUM CITY/Louie Zong - AQUARIUM CITY - 05 EEL EXPRESS.mp3
+Mackerel Mile
+sounds/Louie Zong - AQUARIUM CITY/Louie Zong - AQUARIUM CITY - 06 MACKEREL MILE.mp3
+Swim With Me
+sounds/Louie Zong - AQUARIUM CITY/Louie Zong - AQUARIUM CITY - 07 SWIM WITH ME.mp3
+Gift Shop
+sounds/Louie Zong - AQUARIUM CITY/Louie Zong - AQUARIUM CITY - 08 GIFT SHOP.mp3
+FUTUREVOXIMAGINARIUMDOGLOVEREDITIONDOTEXT
+Ostmark
+media/Ostmark.png
+6
+Wake Up Doge!
+sounds/Ostmark - FUTUREVOXIMAGINARIUMDOGELOVEREDITIONDOTEXE - 01 Wake up Doge!.mp3
+Adventure I
+sounds/Østmark - FUTUREVOXIMAGINARIUMDOGELOVEREDITIONDOTEXE - 02 Adventure I.mp3
+Adventure II
+sounds/Østmark - FUTUREVOXIMAGINARIUMDOGELOVEREDITIONDOTEXE - 03 Adventure II.mp3
+Adventure III (The Adventuring)
+sounds/Østmark - FUTUREVOXIMAGINARIUMDOGELOVEREDITIONDOTEXE - 04 Adventure III (The Adventuring).mp3
+It Enters
+sounds/Østmark - FUTUREVOXIMAGINARIUMDOGELOVEREDITIONDOTEXE - 05 It Enters.mp3
+Sleep Well
+sounds/Østmark - FUTUREVOXIMAGINARIUMDOGELOVEREDITIONDOTEXE - 06 Sleep Well.mp3
+Operator Overload
+Errent
+media/errent - operator overload - cover.png
+5
+cluster
+sounds/errent - operator overload - 01 cluster.ogg
+museum
+sounds/errent - operator overload - 02 museum.ogg
+almond
+sounds/errent - operator overload - 03 almond.ogg
+trestle
+sounds/errent - operator overload - 04 trestle.ogg
+content
+sounds/errent - operator overload - 05 content.ogg
+
+num albums:
+(for each album)
+title:
+artist:
+artwork file:
+num tracks:
+(for each track)
+title:
+file:
