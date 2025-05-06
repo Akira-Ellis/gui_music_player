@@ -3,6 +3,7 @@ require 'gosu'
 
 TOP_COLOR = Gosu::Color.new(0xFF1EB1FA)
 BOTTOM_COLOR = Gosu::Color.new(0xFF1D4DB5)
+FONT = Gosu::Font.new(20)
 
 module ZOrder
   BACKGROUND, PLAYER, UI = *0..2
@@ -50,8 +51,8 @@ class MusicPlayerMain < Gosu::Window
 		@albums = Array.new()
 		read_albums(@albums)
 		print_albums(@albums)
-		playTrack(1,@albums[0])
 		@selected_album = nil
+		@pos_x = 600
 	end
 
   # Put in your code here to load albums and tracks
@@ -63,11 +64,11 @@ class MusicPlayerMain < Gosu::Window
 	artwork1 = Gosu::Image.new(@albums[2].file_location)
 	artwork1.draw(32,32,ZOrder::PLAYER,0.25,0.25)
 	artwork2 = Gosu::Image.new(@albums[0].file_location)
-	artwork2.draw(320,32,ZOrder::PLAYER,0.1333,0.1333)
+	artwork2.draw(300,32,ZOrder::PLAYER,0.3748,0.3748)
 	artwork3 = Gosu::Image.new(@albums[1].file_location)
-	artwork3.draw(32,320,ZOrder::PLAYER,0.1333,0.1333)
+	artwork3.draw(32,300,ZOrder::PLAYER,0.56637,0.56637)
 	artwork4 = Gosu::Image.new(@albums[3].file_location)
-	artwork4.draw(320,320,ZOrder::PLAYER,0.125,0.125)
+	artwork4.draw(300,300,ZOrder::PLAYER,0.125,0.125)
   end
 
   # Detects if a 'mouse sensitive' area has been clicked on
@@ -75,9 +76,13 @@ class MusicPlayerMain < Gosu::Window
 
   def area_clicked(leftX, topY, rightX, bottomY)
      # complete this code
+	if rightX > mouse_x && leftX < mouse_x && topY < mouse_y  && bottomY > mouse_y
+	 return true
+	end
+	return false
   end
 
-
+ 
   # Takes a String title and an Integer ypos
   # You may want to use the following:
   def display_track(title, ypos)
@@ -88,12 +93,14 @@ class MusicPlayerMain < Gosu::Window
   # Takes a track index and an Album and plays the Track from the Album
 
   def playTrack(track, album)
-  	 # complete the missing code
-  			@song = Gosu::Song.new(album.tracks[track].location)
-  			@song.play(false)
-    # Uncomment the following and indent correctly:
-  	#	end
-  	# end
+	@is_playing = true
+	@playing_track = track
+	if @song != nil
+		puts "tale thar"
+		@song.stop
+	end
+	@song = Gosu::Song.new(album.tracks[track].location)
+	@song.play(false)
   end
 
 # Draw a coloured background using TOP_COLOR and BOTTOM_COLOR
@@ -110,21 +117,25 @@ class MusicPlayerMain < Gosu::Window
  # Draws the album images and the track list for the selected album
 
 	def draw
-		# Complete the missing code
+		unless @is_playing
 		draw_background
 		unless @selected_album==nil
 			count = @albums[@selected_album].tracks.count
+			@displayed_tracks_count = count
 			i = 0
-			pos_x = 560
+		
 			pos_y = 32;	
 			while i < count
-				font = Gosu::Font.new(10)
-				font.draw_text(@albums[@selected_album].tracks[i].name, pos_x, pos_y)
-				pos_y += 20
+				FONT.draw_text(@albums[@selected_album].tracks[i].name, @pos_x, pos_y, ZOrder::UI)
+				pos_y += 30
 				i += 1
 			end
 		end
+		if @is_playing 
+			FONT.draw_text("Now Playing: " + @albums[@selected_album].tracks[@playing_track].name, 600, 700, ZOrder::UI)
+		end
 		draw_albums(@albums)
+		end
 	end
 
  	def needs_cursor?; true; end
@@ -137,7 +148,40 @@ class MusicPlayerMain < Gosu::Window
 	def button_down(id)
 		case id
 	    when Gosu::MsLeft
-	    	# What should happen here?
+			@mouse_x = mouse_x
+			@mouse_y = mouse_y
+			if area_clicked(32, 32, 288, 288)
+				@selected_album = 2
+				puts "top left"
+			else
+				if area_clicked(32, 300, 288, 556)
+					@selected_album = 1
+					puts "bottom left"
+				else
+					if area_clicked(300, 32, 556, 288)
+						@selected_album = 0
+						puts"top right"
+					else 
+						if area_clicked(300, 300, 556, 556)
+							@selected_album = 3
+							puts "bottom right"
+						else
+							i = 0
+							pos_y = 32
+							x = 1000
+							while i < @displayed_tracks_count
+								if area_clicked(@pos_x, pos_y, x, pos_y + 30)
+									puts "playing: " + @albums[@selected_album].tracks[i].name
+									playTrack(i, @albums[@selected_album])
+									break;
+								end
+								i += 1
+								pos_y += 30
+							end
+						end
+					end
+				end
+			end
 	    end
 	end
 
@@ -196,5 +240,4 @@ def read_album(music_file )
 end
 
 end
-
 MusicPlayerMain.new.show if __FILE__ == $0
